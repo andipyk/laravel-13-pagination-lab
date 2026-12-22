@@ -36,3 +36,6 @@ jobs:
 
       - name: Run CI Checks
         run: composer ci:check
+        env:
+          # laravel-vite-plugin mistakes Vitest for the dev server on CI.
+          LARAVEL_BYPASS_ENV_CHECK: 1
