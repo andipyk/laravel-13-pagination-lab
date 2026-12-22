@@ -11,6 +11,8 @@ class PostIndexRequest extends FormRequest
 {
     public const PER_PAGE_OPTIONS = [10, 25, 50];
 
+    public const DEFAULT_PER_PAGE = 25;
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -38,6 +40,6 @@ class PostIndexRequest extends FormRequest
 
     public function perPage(): int
     {
-        return (int) ($this->validated('per_page') ?? 25);
+        return (int) ($this->validated('per_page') ?? self::DEFAULT_PER_PAGE);
     }
 }

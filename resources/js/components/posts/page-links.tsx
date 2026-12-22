@@ -27,11 +27,16 @@ export function PageLinks({ links }: { links: PaginatorLink[] }) {
                         preserveScroll
                         preserveState
                         className={className}
+                        aria-current={link.active ? 'page' : undefined}
                     >
                         {label}
                     </Link>
                 ) : (
-                    <span key={index} className={className}>
+                    <span
+                        key={index}
+                        className={className}
+                        aria-disabled="true"
+                    >
                         {label}
                     </span>
                 );

@@ -42,6 +42,7 @@ npm run build && php artisan serve
 Log in with `test@example.com` / `password`, then open **Offset**, **Simple** or **Cursor** in the sidebar.
 
 ```bash
-php artisan test --compact
+php artisan test --compact   # Pest feature tests through Inertia
+npm test                     # Vitest + Testing Library + axe for the React components
 php artisan app:pagination-benchmark --pages=1,100,1000,3000
 ```

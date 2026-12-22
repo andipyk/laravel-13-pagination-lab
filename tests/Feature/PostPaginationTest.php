@@ -23,6 +23,7 @@ it('paginates with page numbers and a total', function () {
             ->has('posts.data', 10)
             ->where('posts.meta.total', 30)
             ->where('posts.meta.current_page', 2)
+            ->where('defaultPerPage', 25)
             ->where('queries.0.sql', fn (string $sql) => str_contains($sql, 'count(*)')));
 });
 

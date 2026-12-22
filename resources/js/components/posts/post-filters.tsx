@@ -13,15 +13,32 @@ import type { CategoryOption, PostFilters as Filters } from '@/types';
 
 const ALL = 'all';
 
+export const SEARCH_DEBOUNCE_MS = 300;
+
 type Props = {
     filters: Filters;
     categories: CategoryOption[];
     perPageOptions: number[];
+    defaultPerPage: number;
 };
 
-export function PostFilters({ filters, categories, perPageOptions }: Props) {
+export function PostFilters({
+    filters,
+    categories,
+    perPageOptions,
+    defaultPerPage,
+}: Props) {
     const [search, setSearch] = useState(filters.search ?? '');
-    const isFirstRender = useRef(true);
+    const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(
+        () => () => {
+            if (debounce.current) {
+                clearTimeout(debounce.current);
+            }
+        },
+        [],
+    );
 
     const apply = (changes: Partial<Filters>) => {
         const next = { ...filters, search, ...changes };
@@ -33,7 +50,10 @@ export function PostFilters({ filters, categories, perPageOptions }: Props) {
             {
                 search: next.search || undefined,
                 category: next.category || undefined,
-                per_page: next.per_page === 25 ? undefined : next.per_page,
+                per_page:
+                    next.per_page === defaultPerPage
+                        ? undefined
+                        : next.per_page,
             },
             {
                 only: ['posts', 'filters'],
@@ -45,26 +65,34 @@ export function PostFilters({ filters, categories, perPageOptions }: Props) {
         );
     };
 
-    useEffect(() => {
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
+    const onSearchChange = (value: string) => {
+        setSearch(value);
 
-            return;
+        if (debounce.current) {
+            clearTimeout(debounce.current);
         }
 
-        const timeout = setTimeout(() => apply({ search }), 300);
-
-        return () => clearTimeout(timeout);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [search]);
+        debounce.current = setTimeout(
+            () => apply({ search: value }),
+            SEARCH_DEBOUNCE_MS,
+        );
+    };
 
     return (
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div
+            className="flex flex-col gap-2 sm:flex-row"
+            role="search"
+            aria-label="Filter posts"
+        >
             <div className="relative flex-1">
-                <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Search
+                    className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                />
                 <Input
+                    type="search"
                     value={search}
-                    onChange={(event) => setSearch(event.target.value)}
+                    onChange={(event) => onSearchChange(event.target.value)}
                     placeholder="Search titles…"
                     className="pl-9"
                     aria-label="Search titles"

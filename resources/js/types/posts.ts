@@ -51,5 +51,6 @@ export type PostIndexProps = {
     filters: PostFilters;
     categories: CategoryOption[];
     perPageOptions: number[];
+    defaultPerPage: number;
     queries: ExecutedQuery[];
 };

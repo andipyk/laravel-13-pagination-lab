@@ -74,6 +74,7 @@ class PostPaginationController extends Controller
                 PostCategory::cases(),
             ),
             'perPageOptions' => PostIndexRequest::PER_PAGE_OPTIONS,
+            'defaultPerPage' => PostIndexRequest::DEFAULT_PER_PAGE,
             'queries' => Inertia::always(array_map(fn (array $query): array => [
                 'sql' => $query['query'],
                 'time_ms' => round($query['time'], 2),

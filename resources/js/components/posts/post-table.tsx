@@ -32,15 +32,28 @@ export function PostTable({
     return (
         <div className="overflow-hidden rounded-xl border">
             <table className="w-full text-sm">
+                <caption className="sr-only">Posts</caption>
                 <thead className="border-b bg-muted/50 text-left text-xs tracking-wide text-muted-foreground uppercase">
                     <tr>
-                        <th className="py-2 pr-3 pl-4 font-medium">ID</th>
-                        <th className="py-2 pr-3 font-medium">Title</th>
-                        <th className="py-2 pr-3 font-medium">Category</th>
-                        <th className="hidden py-2 pr-3 font-medium md:table-cell">
+                        <th scope="col" className="py-2 pr-3 pl-4 font-medium">
+                            ID
+                        </th>
+                        <th scope="col" className="py-2 pr-3 font-medium">
+                            Title
+                        </th>
+                        <th scope="col" className="py-2 pr-3 font-medium">
+                            Category
+                        </th>
+                        <th
+                            scope="col"
+                            className="hidden py-2 pr-3 font-medium md:table-cell"
+                        >
                             Author
                         </th>
-                        <th className="py-2 pr-4 text-right font-medium">
+                        <th
+                            scope="col"
+                            className="py-2 pr-4 text-right font-medium"
+                        >
                             Published
                         </th>
                     </tr>

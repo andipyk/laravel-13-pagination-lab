@@ -24,7 +24,10 @@ export default function CursorPagination({ posts, ...props }: PostIndexProps) {
                 data="posts"
                 buffer={400}
                 loading={() => (
-                    <div className="flex justify-center py-6 text-sm text-muted-foreground">
+                    <div
+                        className="flex justify-center py-6 text-sm text-muted-foreground"
+                        role="status"
+                    >
                         <Spinner />{' '}
                         <span className="ml-2">Loading more posts…</span>
                     </div>
@@ -36,7 +39,10 @@ export default function CursorPagination({ posts, ...props }: PostIndexProps) {
                     ))}
                 </PostTable>
             </InfiniteScroll>
-            <p className="text-sm text-muted-foreground tabular-nums">
+            <p
+                className="text-sm text-muted-foreground tabular-nums"
+                aria-live="polite"
+            >
                 {posts.data.length.toLocaleString('en-US')} posts loaded · no
                 total count, by design
             </p>
